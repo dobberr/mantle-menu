@@ -184,7 +184,6 @@
 
   .row[data-launch="mineral"] { --row-accent: #22d3ee; }
   .row[data-launch="basalt"]  { --row-accent: #ef4444; }
-  .row[data-launch="vent"]    { --row-accent: #06b6d4; }
   .row[data-launch="slate"]   { --row-accent: #34d399; }
   .row[data-launch="magma"]   { --row-accent: #fb923c; }
 
@@ -552,21 +551,6 @@
         <span class="row-body">
           <span class="row-name">Basalt</span>
           <span class="row-desc">Browser-based FPS shooter</span>
-        </span>
-        <span class="row-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 15 12 9 18"/></svg>
-        </span>
-      </button>
-
-      <button class="row" data-launch="vent">
-        <span class="row-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="10" r="7"/><path d="M9 10h6v3a3 3 0 0 1-6 0v-3z"/><path d="M12 17v4"/><path d="M8 21h8"/>
-          </svg>
-        </span>
-        <span class="row-body">
-          <span class="row-name">Vent</span>
-          <span class="row-desc">A web recreation of Among Us</span>
         </span>
         <span class="row-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 15 12 9 18"/></svg>
@@ -1236,10 +1220,6 @@ function showBasaltChooser() {
   showLinkChooser({ id: "basalt", app: "Basalt", noun: "server", accent: "#ef4444", options: [{ label: "Server #1", url: "https://basalt.mantleunblocked.workers.dev" }, { label: "Server #2 (if the first one doesn't work)", url: "https://basalt.mantle.dpdns.org/" }] });
 }
 
-function showVentChooser() {
-  showLinkChooser({ id: "vent", app: "Vent", noun: "relay", accent: "#06b6d4", options: [{ label: "Relay #1", url: "https://vent.mantleunblocked.workers.dev/" }, { label: "Relay #2 (if the first one doesn't work)", url: "https://vent.mantle.dpdns.org/" }] });
-}
-
 function openSlateLegalDocs() {
   let existingModal = document.getElementById('slate-privacy-modal');
   if (existingModal) existingModal.remove();
@@ -1289,7 +1269,7 @@ async function launchMagma() {
 
 document.querySelectorAll("[data-launch]").forEach(function (btn) {
   btn.addEventListener("click", function () {
-    const map = { mineral: launchMineral, basalt: showBasaltChooser, vent: showVentChooser, slate: launchSlate, magma: launchMagma };
+    const map = { mineral: launchMineral, basalt: showBasaltChooser, slate: launchSlate, magma: launchMagma };
     const fn = map[btn.getAttribute("data-launch")];
     if (fn) fn();
   });
